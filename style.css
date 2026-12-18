@@ -1,0 +1,259 @@
+:root {
+    --orange: #f25c05;
+    --red: #e8341c;
+    --cream: #fdf8ec;
+    --ink: #1c1b1a;
+    --muted: #6b6660;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: system-ui, "Segoe UI", sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+header {
+    background: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f0e6d2;
+}
+
+.logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange), var(--red));
+    display: grid;
+    place-items: center;
+    color: #fff;
+}
+
+header h1 {
+    font-size: 1.1rem;
+}
+
+header p {
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(120, 70, 20, .12);
+}
+
+.photo {
+    position: relative;
+    min-height: 420px;
+    background: linear-gradient(135deg, #ffd9a8, #ff9a62);
+    display: grid;
+    place-items: center;
+    font-size: 7rem;
+    background-size: cover;
+    background-position: center;
+}
+
+.rating {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: .85rem;
+}
+
+.stats {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    background: #fff;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-around;
+    padding: 14px;
+    text-align: center;
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+.stats b {
+    display: block;
+    color: var(--ink);
+    font-size: .95rem;
+    margin-top: 2px;
+}
+
+.info {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tags span {
+    font-size: .75rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-right: 6px;
+    background: #e3f6e8;
+    color: #1d7a3a;
+}
+
+.tags span.cuisine {
+    background: #e3ecff;
+    color: #2a4fb0;
+}
+
+h2 {
+    font-size: 2.2rem;
+}
+
+.desc {
+    color: var(--muted);
+}
+
+.warning {
+    background: #ffe9e9;
+    border: 1px solid #f5b5b5;
+    color: #a31d1d;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: .9rem;
+}
+
+.warning[hidden] {
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: .95rem;
+    border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+    color: var(--orange);
+    border-color: var(--orange);
+}
+
+.panel {
+    background: #fffaf0;
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 230px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.panel ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    counter-reset: n;
+}
+
+.panel li {
+    counter-increment: n;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.panel li::before {
+    content: counter(n);
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: .8rem;
+}
+
+.panel ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.panel ul li::before {
+    content: "✔";
+    background: none;
+    color: #d98b00;
+    width: auto;
+}
+
+.nutri {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.nutri div {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+button.again {
+    align-self: flex-start;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 14px 26px;
+    border-radius: 14px;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--orange), var(--red));
+}
+
+button:focus-visible {
+    outline: 3px solid #1c1b1a;
+    outline-offset: 2px;
+}
+
+@media (max-width:760px) {
+    .card {
+        grid-template-columns: 1fr;
+    }
+
+    .photo {
+        min-height: 300px;
+    }
+}
